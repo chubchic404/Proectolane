@@ -1,4 +1,5 @@
 using UnityEngine;
+using static UnityEditor.Experimental.AssetDatabaseExperimental.AssetDatabaseCounters;
 
 public class NewMonoBehaviourScript : MonoBehaviour
 {
@@ -10,6 +11,7 @@ public class NewMonoBehaviourScript : MonoBehaviour
     [SerializeField] private bool isRunning3 = true;
     [SerializeField] private bool isRazgon = true;
     [SerializeField] private bool isInverv = false;
+
 
     private void Update()
     {
@@ -30,7 +32,7 @@ public class NewMonoBehaviourScript : MonoBehaviour
             transform.Rotate(0f, 0f, angle, Space.Self);
         }
 
-        if (isRazgon) 
+        if (isRazgon)
         {
             if (!isInverv)
             {
@@ -44,12 +46,14 @@ public class NewMonoBehaviourScript : MonoBehaviour
 
 
 
-        if (!isRunning || !isRunning2 || !isRunning3 || !isRazgon )
+        if (!isRunning || !isRunning2 || !isRunning3 || !isRazgon)
         {
             return;
         }
 
-        
-        
+
+
     }
+
+
 }

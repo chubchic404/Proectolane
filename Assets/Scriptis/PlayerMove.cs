@@ -1,6 +1,7 @@
 using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using static UnityEditor.Experimental.AssetDatabaseExperimental.AssetDatabaseCounters;
 
 public class PlayerMove : MonoBehaviour
 {
@@ -8,12 +9,24 @@ public class PlayerMove : MonoBehaviour
     [SerializeField] private float jampHeight = 1.5f;
     [SerializeField] private float gravity = 9f;
 
+    public static PlayerMove Instanse { get; set; }
+
+
     private CharacterController cc;
     private PlayerMoving input;
     private float verticalVelocity;
 
     private void Awake()
     {
+        if (Instanse == null)
+        {
+            Instanse = this;
+        }
+        else
+        {
+            Destroy(gameObject);
+        }
+
         cc = GetComponent<CharacterController>();
         input = new PlayerMoving();
 
@@ -57,5 +70,11 @@ public class PlayerMove : MonoBehaviour
 
         cc.Move(finalVelocite * Time.deltaTime);
 
+        
+
+    }
+    public void SpedUP()
+    {
+        speed += 0.5f;
     }
 }
